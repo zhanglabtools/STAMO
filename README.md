@@ -88,7 +88,7 @@ This model borrows code for model training from [scGLUE](https://github.com/gao-
 
 
 ## Citation
-
+> Xiang Zhou, Kangning Dong, Jiankai Xiao, Luonan Chen, Shihua Zhang. Deciphering cross-omics complexity of tissues via diagonal integration of unpaired spatial multi-omics data. Preprint at bioRxiv [biorxiv.org/content/10.64898/2026.06.09.730286](https://www.biorxiv.org/content/10.64898/2026.06.09.730286v1) (2026).
 
 
 
