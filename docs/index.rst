@@ -5,8 +5,8 @@ STAMO: Deciphering cross-omics complexity of tissues via diagonal integration of
    :maxdepth: 1
    :caption: Diagonal Integration
 
-   1. Two-omics integration <tutorials/Tutorial1_RNA_H3K27ac>
-   2. Five-omics integration <tutorials/Tutorial2_RNA_five_omics>
+   1. Two-omics integration on P22 mouse brain slices <tutorials/Tutorial1_RNA_H3K27ac>
+   2. Five-omics integration on P22 mouse brain slices <tutorials/Tutorial2_RNA_five_omics>
    3. Integration of mouse embryo brain slices across different developmental stages <tutorials/Tutorial3_Mouse_embryo>
    4. Integration of slide-DNA-seq and slide-RNA-seq mouse liver metastasis slices <tutorials/Tutorial4_RNA_DNA>
    5. Integration of spatial transcriptomics and proteomics human lymph node slices <tutorials/Tutorial5_RNA_Protein_Xenium>
