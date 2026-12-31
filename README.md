@@ -61,7 +61,7 @@ python setup.py install
 
 ## Tutorials
 
-Step-by-step tutorials for STAMO can be found here. 
+Step-by-step tutorials for STAMO can be found [here](https://stamo.readthedocs.io/en/latest/). 
 
 
 ## Data
