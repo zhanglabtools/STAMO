@@ -1,5 +1,5 @@
 STAMO: Deciphering cross-omics complexity of tissues via diagonal integration of unpaired spatial multi-omics data
-=====
+==================================================================================================================
 
 .. toctree::
    :maxdepth: 1
@@ -22,9 +22,22 @@ STAMO: Deciphering cross-omics complexity of tissues via diagonal integration of
 Overview
 --------
 
-STAMO is designed for diagonal integration of unpaired spatial multi-omics data.
+STAMO integrates unpaired spatial multi-omics data. It learns a shared
+representation of spots across tissue sections measured with different
+assays, including DNA, CUT&Tag, ATAC, RNA, and protein.
 
-a. STAMO adopts a two-stage training strategy. In stage 1, pretrain a graph attention network to produce coarse-aligned embeddings. In stage 2, identify anchors via Fused Gromov-Wasserstein optimal transport and perform anchor-guided alignment. b. STAMO outputs integrated spot representations and the trained model enables multi-omics data generation from profiled single-omics slices. The results can be used to identify consensus spatial domains across unpaired omics slices with distinct omics feature spaces (including DNA, CUT&Tag, ATAC, RNA, and Protein), slices from different developmental stages (I) and gene regulation network inference (II).
+**a. Two-stage training**
+
+1. A graph attention network learns an initial alignment of spot embeddings.
+2. STAMO uses Fused Gromov–Wasserstein optimal transport to identify anchors
+   between slices and refines the alignment using these anchors.
+
+**b. Applications**
+
+The integrated embeddings help identify shared spatial domains across
+assays and developmental stages. The trained model can also predict an
+unmeasured modality from a single profiled modality and support gene
+regulatory network inference.
 
 .. image:: overview.png
    :alt: STAMO training stages and applications to spatial multi-omics data
@@ -33,69 +46,76 @@ a. STAMO adopts a two-stage training strategy. In stage 1, pretrain a graph atte
 Installation
 ------------
 
-Clone the `STAMO repository <https://github.com/zhanglabtools/STAMO>`_
-and create a separate environment for the analysis.
+STAMO runs on a CPU or a GPU. We recommend a GPU for training.
 
-## Installation
-The STAMO package is developed based on the Python libraries [bedtools](https://anaconda.org/bioconda/bedtools), [Scanpy](https://scanpy.readthedocs.io/en/stable/), [PyTorch](https://pytorch.org/) and [PyG](https://github.com/pyg-team/pytorch_geometric) (*PyTorch Geometric*) framework, and can be run on GPU (recommend) or CPU.
+1. Clone the repository and create a Conda environment
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-It's recommended to create a separate conda environment for running STAMO:
+.. code-block:: bash
 
-```
-#create an environment called env_STAMO
-conda create -n env_STAMO python=3.8
+   git clone https://github.com/zhanglabtools/STAMO.git
+   cd STAMO
+   conda create -n env_STAMO python=3.8
+   conda activate env_STAMO
 
-#activate your environment
-conda activate env_STAMO
-```
+2. Install the dependencies
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Please ensure the required packages: [POT](https://pythonot.github.io/), [bedtools](https://anaconda.org/bioconda/bedtools), [Scanpy](https://scanpy.readthedocs.io/en/stable/), [PyTorch](https://pytorch.org/) and [PyG](https://github.com/pyg-team/pytorch_geometric) have been installed in advance.
+Install `bedtools <https://anaconda.org/bioconda/bedtools>`_ version 2.29.2
+or later. The following command installs version 2.30.0.
 
-- For bedtools, make sure the version is not lower than v2.29.2. You can install it as follows:
+.. code-block:: bash
 
-  ```
-  conda install -c bioconda bedtools==2.30.0
-  ```
+   conda install -c bioconda bedtools=2.30.0
 
-- You need to choose the appropriate dependency PyTorch and PyG for your own CUDA environment, and we successfully run STAMO under the following pytorch==1.13.1+cu116 and torch-geometric==2.3.0 with CUDA Version: 11.6. You can install it as follows:
+Choose `PyTorch <https://pytorch.org/>`_ and
+`PyTorch Geometric (PyG) <https://github.com/pyg-team/pytorch_geometric>`_
+versions that match your system. The example below uses the tested setup
+for 64-bit Linux (x86-64), Python 3.8, and CUDA 11.6. For a CPU-only setup
+or a different CUDA version, use the corresponding packages instead.
 
-  ```
-  pip install torch_geometric
-  
-  pip install "https://download.pytorch.org/whl/cu116/torch-1.13.1%2Bcu116-cp38-cp38-linux_x86_64.whl"
-  ```
+.. code-block:: bash
 
-- Other packages can be found in requirement.txt:
+   python -m pip install "https://download.pytorch.org/whl/cu116/torch-1.13.1%2Bcu116-cp38-cp38-linux_x86_64.whl"
+   python -m pip install torch-geometric==2.3.0
 
-  ```
-  pip install -r requirement.txt
-  ```
+Install the remaining dependencies, including `POT <https://pythonot.github.io/>`_
+and `Scanpy <https://scanpy.readthedocs.io/en/stable/>`_, from
+``requirement.txt`` in the repository root.
 
+.. code-block:: bash
 
+   python -m pip install -r requirement.txt
 
-Finally, you can install STAMO as follows:
+3. Install STAMO
+~~~~~~~~~~~~~~~~
 
-```
-git clone https://github.com/zhanglabtools/STAMO.git
-cd STAMO-main
-python setup.py build
-python setup.py install
-```
+Run these commands from the repository root with ``env_STAMO`` active.
 
-## Data
+.. code-block:: bash
 
-The GTF file used for prior feature graph construction can be downloaded from GENCODE: ftp://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M25/gencode.vM25.chr_patch_hapl_scaff.annotation.gtf.gz or [here](https://drive.google.com/file/d/1sHA15AAuwieKfukjuXcTKe4UrKVunRn3/view?usp=sharing).
+   python setup.py build
+   python setup.py install
 
+Data
+----
 
-## Support
+Download the mouse GTF annotation used to construct the prior feature graph
+from `GENCODE M25 <https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M25/gencode.vM25.chr_patch_hapl_scaff.annotation.gtf.gz>`_
+or the `Google Drive mirror <https://drive.google.com/file/d/1sHA15AAuwieKfukjuXcTKe4UrKVunRn3/view?usp=sharing>`_.
 
-If you have any questions, please feel free to contact us [xzhou@amss.ac.cn](mailto:xzhou@amss.ac.cn) or zhouxiang2@gdiist.cn. 
+Support
+-------
 
+For questions about STAMO, contact `xzhou@amss.ac.cn <mailto:xzhou@amss.ac.cn>`_
+or `zhouxiang2@gdiist.cn <mailto:zhouxiang2@gdiist.cn>`_.
 
+Acknowledgements
+----------------
 
-## Acknowledgement
-This model borrows code for model training from [scGLUE](https://github.com/gao-lab/GLUE) and [STAGATE](https://github.com/zhanglabtools/STAGATE). We thank the respective authors for making their code available to the community.
-
+STAMO uses training code from `scGLUE <https://github.com/gao-lab/GLUE>`_
+and `STAGATE <https://github.com/zhanglabtools/STAGATE>`_. We thank the
+authors for sharing their code.
 
 Citation
 --------
@@ -103,4 +123,3 @@ Citation
 Xiang Zhou, Kangning Dong, Jiankai Xiao, Luonan Chen and Shihua Zhang.
 `Deciphering cross-omics complexity of tissues via diagonal integration of unpaired spatial multi-omics data <https://doi.org/10.64898/2026.06.09.730286>`_.
 bioRxiv preprint (2026).
-
