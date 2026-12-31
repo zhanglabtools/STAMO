@@ -61,13 +61,7 @@ python setup.py install
 
 ## Tutorials
 
-Step-by-step tutorials are included in the `Tutorial` folder to show how to use STAMO. 
-
-- Tutorial 1: [Two-omics integration on P22 mouse brain slices (RNA and H3K27ac)](./Tutorials/Tutorial1_RNA_H3K27ac.ipynb)
-- Tutorial 2: [Five-omics integration on P22 mouse brain slices (RNA, ATAC, H3K27ac, H3K27me3, and H3K4me3)](./Tutorials/Tutorial2_RNA_five_omics.ipynb)
-- Tutorial 3: [Integration of mouse embryo brain slices across different developmental stages](./Tutorials/Tutorial3_Mouse_embryo.ipynb)
-- Tutorial 4: [Integration of slide-DNA-seq and slide-RNA-seq mouse liver metastasis slices](./Tutorials/Tutorial4_RNA_DNA.ipynb)
-- Tutorial 5: [Integration of spatial transcriptomics and proteomics human lymph node slices](./Tutorials/Tutorial5_RNA_Protein_Xenium.ipynb)
+Step-by-step tutorials for STAMO can be found here. 
 
 
 ## Data
