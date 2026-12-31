@@ -6,6 +6,7 @@ project = "STAMO"
 author = "Xiang Zhou"
 release = "1.0.0"
 extensions = ["myst_nb"]
+smartquotes = False
 myst_enable_extensions = ["linkify"]
 nb_execution_mode = "off"
 html_theme = "sphinx_rtd_theme"

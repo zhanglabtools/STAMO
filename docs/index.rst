@@ -22,104 +22,114 @@ STAMO: Deciphering cross-omics complexity of tissues via diagonal integration of
 Overview
 --------
 
-STAMO integrates unpaired spatial multi-omics data. It learns a shared
-representation of spots across tissue sections measured with different
-assays, including DNA, CUT&Tag, ATAC, RNA, and protein.
+.. highlight:: text
 
-**a. Two-stage training**
-
-1. A graph attention network learns an initial alignment of spot embeddings.
-2. STAMO uses Fused Gromov–Wasserstein optimal transport to identify anchors
-   between slices and refines the alignment using these anchors.
-
-**b. Applications**
-
-The integrated embeddings help identify shared spatial domains across
-assays and developmental stages. The trained model can also predict an
-unmeasured modality from a single profiled modality and support gene
-regulatory network inference.
+.. include:: ../README.md
+   :parser: myst_parser.sphinx_
+   :start-after: ## Overview
+   :end-before: ## Installation
 
 .. image:: overview.png
-   :alt: STAMO training stages and applications to spatial multi-omics data
+   :alt: STAMO
    :width: 100%
 
 Installation
 ------------
 
-STAMO runs on a CPU or a GPU. We recommend a GPU for training.
+.. include:: ../README.md
+   :parser: myst_parser.sphinx_
+   :start-after: ## Installation
+   :end-before: ## Tutorials
 
-1. Clone the repository and create a Conda environment
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Tutorials
+---------
 
-.. code-block:: bash
-
-   git clone https://github.com/zhanglabtools/STAMO.git
-   cd STAMO
-   conda create -n env_STAMO python=3.8
-   conda activate env_STAMO
-
-2. Install the dependencies
-~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Install `bedtools <https://anaconda.org/bioconda/bedtools>`_ version 2.29.2
-or later. The following command installs version 2.30.0.
-
-.. code-block:: bash
-
-   conda install -c bioconda bedtools=2.30.0
-
-Choose `PyTorch <https://pytorch.org/>`_ and
-`PyTorch Geometric (PyG) <https://github.com/pyg-team/pytorch_geometric>`_
-versions that match your system. The example below uses the tested setup
-for 64-bit Linux (x86-64), Python 3.8, and CUDA 11.6. For a CPU-only setup
-or a different CUDA version, use the corresponding packages instead.
-
-.. code-block:: bash
-
-   python -m pip install "https://download.pytorch.org/whl/cu116/torch-1.13.1%2Bcu116-cp38-cp38-linux_x86_64.whl"
-   python -m pip install torch-geometric==2.3.0
-
-Install the remaining dependencies, including `POT <https://pythonot.github.io/>`_
-and `Scanpy <https://scanpy.readthedocs.io/en/stable/>`_, from
-``requirement.txt`` in the repository root.
-
-.. code-block:: bash
-
-   python -m pip install -r requirement.txt
-
-3. Install STAMO
-~~~~~~~~~~~~~~~~
-
-Run these commands from the repository root with ``env_STAMO`` active.
-
-.. code-block:: bash
-
-   python setup.py build
-   python setup.py install
+.. include:: ../README.md
+   :parser: myst_parser.sphinx_
+   :start-after: ## Tutorials
+   :end-before: ## Data
 
 Data
 ----
 
-Download the mouse GTF annotation used to construct the prior feature graph
-from `GENCODE M25 <https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M25/gencode.vM25.chr_patch_hapl_scaff.annotation.gtf.gz>`_
-or the `Google Drive mirror <https://drive.google.com/file/d/1sHA15AAuwieKfukjuXcTKe4UrKVunRn3/view?usp=sharing>`_.
+.. include:: ../README.md
+   :parser: myst_parser.sphinx_
+   :start-after: ## Data
+   :end-before: ## Support
 
 Support
 -------
 
-For questions about STAMO, contact `xzhou@amss.ac.cn <mailto:xzhou@amss.ac.cn>`_
-or `zhouxiang2@gdiist.cn <mailto:zhouxiang2@gdiist.cn>`_.
+.. include:: ../README.md
+   :parser: myst_parser.sphinx_
+   :start-after: ## Support
+   :end-before: ## Acknowledgement
 
-Acknowledgements
-----------------
+Acknowledgement
+---------------
 
-STAMO uses training code from `scGLUE <https://github.com/gao-lab/GLUE>`_
-and `STAGATE <https://github.com/zhanglabtools/STAGATE>`_. We thank the
-authors for sharing their code.
+.. include:: ../README.md
+   :parser: myst_parser.sphinx_
+   :start-after: ## Acknowledgement
+   :end-before: ## Citation
 
 Citation
 --------
 
-Xiang Zhou, Kangning Dong, Jiankai Xiao, Luonan Chen and Shihua Zhang.
-`Deciphering cross-omics complexity of tissues via diagonal integration of unpaired spatial multi-omics data <https://doi.org/10.64898/2026.06.09.730286>`_.
-bioRxiv preprint (2026).
+.. include:: ../README.md
+   :parser: myst_parser.sphinx_
+   :start-after: ## Citation
+
+.. raw:: html
+
+   <style>
+   .rst-content #installation div[class^="highlight-"] {
+     position: relative;
+     background: #f6f8fa;
+     border: 0;
+     border-radius: 6px;
+   }
+   .rst-content #installation .highlight {background: transparent}
+   .rst-content #installation .highlight pre {
+     background: transparent;
+     color: #1f2328;
+     font: 85%/1.45 ui-monospace, SFMono-Regular, Consolas, monospace;
+     padding: 16px 48px 16px 16px;
+     white-space: pre;
+     overflow-x: auto;
+   }
+   #installation .copy-command {
+     position: absolute;
+     top: 6px;
+     right: 6px;
+     border: 0;
+     border-radius: 5px;
+     padding: 6px;
+     background: #f6f8fa;
+     color: #59636e;
+     cursor: pointer;
+   }
+   #installation .copy-command:hover {background: #e6ebef}
+   #data a[href^="ftp:"] {overflow-wrap: anywhere; color: inherit; text-decoration: none}
+   </style>
+   <script>
+   document.querySelectorAll('#installation .highlight pre').forEach(pre => {
+     const button = document.createElement('button');
+     button.type = 'button';
+     button.className = 'copy-command';
+     button.title = 'Copy code';
+     button.setAttribute('aria-label', button.title);
+     const icon = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5.5" y="5.5" width="9.5" height="9.5" rx="2"/><path d="M3.5 10.5H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h5.5a2 2 0 0 1 2 2v.5"/></svg>';
+     button.innerHTML = icon;
+     button.onclick = async () => {
+       try {
+         await navigator.clipboard.writeText(pre.textContent.trimEnd());
+         button.textContent = '✓';
+       } catch {
+         window.getSelection().selectAllChildren(pre);
+       }
+       setTimeout(() => { button.innerHTML = icon; }, 1500);
+     };
+     pre.parentElement.after(button);
+   });
+   </script>
