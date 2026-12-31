@@ -5,19 +5,19 @@ STAMO: Deciphering cross-omics complexity of tissues via diagonal integration of
    :maxdepth: 1
    :caption: Diagonal Integration
 
-   1. RNA and H3K27ac in mouse brain <tutorials/Tutorial1_RNA_H3K27ac>
-   2. Five omics in mouse brain <tutorials/Tutorial2_RNA_five_omics>
-   3. Mouse brain development <tutorials/Tutorial3_Mouse_embryo>
-   4. DNA and RNA in liver metastases <tutorials/Tutorial4_RNA_DNA>
-   5. RNA and protein in lymph nodes <tutorials/Tutorial5_RNA_Protein_Xenium>
-   6. Cross-species cerebellar cortex <tutorials/Tutorial6_cross_species>
-   7. Distinct gene panels <tutorials/Tutorial7_cross_gene_panels>
+   1. Two-omics integration <tutorials/Tutorial1_RNA_H3K27ac>
+   2. Five-omics integration <tutorials/Tutorial2_RNA_five_omics>
+   3. Integration of mouse embryo brain slices across different developmental stages <tutorials/Tutorial3_Mouse_embryo>
+   4. Integration of slide-DNA-seq and slide-RNA-seq mouse liver metastasis slices <tutorials/Tutorial4_RNA_DNA>
+   5. Integration of spatial transcriptomics and proteomics human lymph node slices <tutorials/Tutorial5_RNA_Protein_Xenium>
+   6. Cross-species comparison of cerebellar cortex layers <tutorials/Tutorial6_cross_species>
+   7. Integration of image-based spatial transcriptomics data with distinct gene panels <tutorials/Tutorial7_cross_gene_panels>
 
 .. toctree::
    :maxdepth: 1
    :caption: Vertical Integration
 
-   8. Paired RNA and H3K27ac <tutorials/Tutorial8_vertical_integration>
+   8. Vertical integration of paired two-omics slices (RNA and H3K27ac) <tutorials/Tutorial8_vertical_integration>
 
 Overview
 --------
